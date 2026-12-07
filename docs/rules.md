@@ -45,8 +45,9 @@ Blockers and warnings appear in the Slack digest. Notes appear only in the full 
 | `dmarc_no_reports` | warning | `p=none` with no `rua=` address | Monitoring that nobody reads | Add `rua=mailto:<an address you read>` |
 | `dmarc_no_reports` | note | An enforced policy with no `rua=` address | You cannot see who sends as you or what gets blocked | Add `rua=` |
 | `dmarc_subdomains_open` | warning | `sp=none` next to an enforced policy | Fake email from any subdomain is still delivered | Remove `sp=none` |
-| `dmarc_partial` | note | `pct=` below 100 | Part of the failing email is delivered as if there were no policy | Raise `pct` to 100 |
-| `dmarc_inherited` | note | A subdomain with no record of its own | The policy comes from the closest parent domain that has one, as DMARC intends | Nothing to do |
+| `dmarc_zero_pct` | warning | `pct=0` next to `quarantine` or `reject` | Setting `pct=0` applies enforcement to 0% of failing email, turning it back into monitoring mode | Raise `pct` above 0 (ideally 100) once reports are clean |
+| `dmarc_partial` | note | `pct=` between 1 and 99 | Part of the failing email is delivered as if there were no policy | Raise `pct` to 100 |
+| `dmarc_inherited` | note | A subdomain with no record of its own | The policy comes from the Organizational Domain (RFC 7489 §6.6.3, PSL-aware), as DMARC intends | Nothing to do |
 | `mx_missing` | warning | No MX record | Replies and bounces to that domain are lost | Use a From address on a domain that receives email |
 | `dkim_selector_missing` | blocker | No key at a selector you listed | Messages signed with it fail DKIM | Publish the record from your email tool, or correct the selector |
 | `dkim_key_revoked` | blocker | The key at a selector is empty | Messages signed with it fail DKIM | Publish the current key |

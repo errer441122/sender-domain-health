@@ -68,6 +68,23 @@ const DNS = {
   "down.example TXT": "FAIL",
   "_dmarc.down.example TXT": ["v=DMARC1; p=reject"],
   "down.example MX": ["10 mx.down.example."],
+  // multi-label public suffix (.co.uk): must inherit from acme.co.uk and NEVER ask _dmarc.co.uk
+  "mail.acme.co.uk TXT": [],
+  "_dmarc.mail.acme.co.uk TXT": [],
+  "_dmarc.acme.co.uk TXT": ["v=DMARC1; p=reject; sp=quarantine; rua=mailto:dmarc@acme.co.uk"],
+  "mail.acme.co.uk MX": ["10 mx.acme.co.uk."],
+  "missing.co.uk TXT": ["v=spf1 -all"],
+  "_dmarc.missing.co.uk TXT": [],
+  "missing.co.uk MX": ["10 mx.missing.co.uk."],
+  // pct=0 turns reject back into monitoring (must warn, never PASS)
+  "zeropct.example TXT": ["v=spf1 -all"],
+  "_dmarc.zeropct.example TXT": ["v=DMARC1; p=reject; pct=0; rua=mailto:dmarc@zeropct.example"],
+  "zeropct.example MX": ["10 mx.zeropct.example."],
+  // DKIM resolver error must return ERROR, never silently downgrade to dkim_not_checked / PASS
+  "dkimfail.example TXT": ["v=spf1 -all"],
+  "_dmarc.dkimfail.example TXT": ["v=DMARC1; p=reject; rua=mailto:dmarc@dkimfail.example"],
+  "dkimfail.example MX": ["10 mx.dkimfail.example."],
+  "s1._domainkey.dkimfail.example TXT": "FAIL",
 };
 const helpers = {
   httpRequest: async ({ url }) => {
@@ -131,6 +148,23 @@ assert.deepEqual(codes(v, "blocker"), ["spf_allows_everyone", "dmarc_multiple"])
 ({ raw, v } = await check("down.example"));
 assert.equal(raw.lookup_errors.length, 1);
 assert.deepEqual([v.status, v.dmarc_stage, codes(v)], ["ERROR", "unknown", ["lookup_failed"]]); // never reported as "missing"
+
+// Multi-label public suffix (.co.uk): fake DNS throws if _dmarc.co.uk were ever queried
+({ raw, v } = await check("mail.acme.co.uk"));
+assert.deepEqual([raw.dmarc_inherited, raw.dmarc_name, v.dmarc_stage], [true, "_dmarc.acme.co.uk", "quarantine"]);
+({ raw, v } = await check("missing.co.uk"));
+assert.equal(raw.dmarc_inherited, false);
+assert.deepEqual(codes(v, "blocker"), ["dmarc_missing"]);
+
+// pct=0 with p=reject must warn and report monitoring stage, never PASS
+({ v } = await check("zeropct.example"));
+assert.deepEqual([v.status, v.dmarc_stage], ["WARN", "monitoring"]);
+assert.deepEqual(codes(v, "warning"), ["dmarc_zero_pct"]);
+
+// DKIM DNS lookup failure must produce ERROR, never silently vanish as PASS
+({ raw, v } = await check("dkimfail.example", ["s1"]));
+assert.equal(raw.lookup_errors.length, 1);
+assert.deepEqual([v.status, v.dmarc_stage, codes(v)], ["ERROR", "unknown", ["lookup_failed"]]);
 
 // ---- compare with last run + report ----
 const memory = {};

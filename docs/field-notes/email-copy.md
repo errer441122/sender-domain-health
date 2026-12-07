@@ -2,10 +2,10 @@
 
 Copy for all seven emails, ready to paste into the Klaviyo template editor.
 Subject lines (in italics in each heading) and internal names are set on the
-flow actions; what is below is the body. Every draft is validated against
-[`config/store-facts-and-promo-policy.json`](../../config/store-facts-and-promo-policy.json)
-via the automated n8n Pre-Flight QA workflow ([`workflows/ai-email-preflight-qa.n8n.json`](../../workflows/ai-email-preflight-qa.n8n.json))
-before scheduling.
+flow actions; what is below is the body. Every draft was validated against
+the store facts and pre-send QA checks in the dedicated
+[Klaviyo Lifecycle Lab](https://github.com/errer441122/klaviyo-lifecycle-lab) repository
+(and the archived `klaviyo-lab` git tag) before scheduling.
 
 Every email must keep the footer that Klaviyo injects — the physical address
 and the one-click unsubscribe are not optional, and removing them breaks both
@@ -203,7 +203,7 @@ avere una finestra di 14 giorni *per destinatario*. O si genera un codice per
 profilo, o si dichiarano le condizioni che il codice ha davvero — qui, un solo
 utilizzo per cliente. La seconda costa zero e resta vera.
 
-Un test in [`tests/test_build_templates.py`](../tests/test_build_templates.py)
+Un test in [`tests/test_build_templates.py`](https://github.com/errer441122/klaviyo-lifecycle-lab/blob/main/tests/test_build_templates.py)
 blocca la regressione: ogni durata che compare nella copy deve corrispondere a
 `STORE_FACTS`, altrimenti la suite fallisce.
 
@@ -212,6 +212,6 @@ blocca la regressione: ogni durata che compare nella copy deve corrispondere a
 - [x] Creare `TORNA15` in Shopify — fatto, sconto ordine 15%, un utilizzo per cliente
 - [x] Togliere dalla copy le promesse che il negozio non pubblica
 - [x] Caricare le sette email nei flow — fatto, e `--verify` lo ricontrolla
-- [x] Controllo automatico prima di incollare: il pre-send gate n8n (`workflows/ai-email-preflight-qa.n8n.json`)
+- [x] Controllo automatico prima di incollare: `src/pre_send_check.py` nel repo [Klaviyo Lifecycle Lab](https://github.com/errer441122/klaviyo-lifecycle-lab) (e tag git `klaviyo-lab`)
 - [ ] Verificare che i merge tag rendano su un invio di prova, non in anteprima
 - [ ] Controllare i blocchi prodotto dinamici del carrello con un ordine reale

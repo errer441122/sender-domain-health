@@ -316,10 +316,9 @@ Two claims survived every read-through because they are well written:
 The second is the more interesting error: it is not a typo, it is a claim that
 is incoherent with the mechanism sending it.
 
-**What changed as a result:** [`config/store-facts-and-promo-policy.json`](../../config/store-facts-and-promo-policy.json)
-records what the storefront actually backs, and the automated n8n Pre-Flight QA workflow
-([`workflows/ai-email-preflight-qa.n8n.json`](../../workflows/ai-email-preflight-qa.n8n.json))
-blocks any draft promising an unsupported delivery SLA or rolling expiry on a static code.
+**What changed as a result:** `STORE_FACTS` in [Klaviyo Lifecycle Lab](https://github.com/errer441122/klaviyo-lifecycle-lab)
+records what the storefront actually backs, and automated pre-send checks (archived under tag `klaviyo-lab` and active in `klaviyo-lifecycle-lab`)
+block any draft promising an unsupported delivery SLA or rolling expiry on a static code.
 `TORNA15` was created in Shopify so the offer is real, and the copy now states the exact terms.
 
 ### Smart Sending ate the cart email, and only one screen says so

@@ -153,7 +153,7 @@ cadence is a weekly re-sync, which also means the property carries
 Every link carries this UTM taxonomy, so flow traffic is separable from
 campaign traffic in GA4. Klaviyo's UTM tracking adds the parameters when the
 email is sent; a UTM typed into a template by hand must follow the same table,
-and the n8n Pre-Flight QA workflow (`workflows/ai-email-preflight-qa.n8n.json`) flags any link that does not:
+and `src/pre_send_check.py` in [Klaviyo Lifecycle Lab](https://github.com/errer441122/klaviyo-lifecycle-lab) flags any link that does not:
 
 | Parameter | Value |
 | --- | --- |
