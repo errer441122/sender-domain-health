@@ -225,6 +225,10 @@ footer { border-top: 1px solid var(--line); background: var(--band); }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; padding-top: 28px; padding-bottom: 40px; font-size: 15px; color: var(--muted); }
 footer .who { color: var(--ink); font-weight: 650; font-size: 16px; margin-right: auto; }
 footer a { color: var(--ink-2); text-decoration: none; }
+.privacy { flex-basis: 100%; font-size: 13.5px; }
+.privacy summary { cursor: pointer; width: max-content; }
+.privacy p { margin: 8px 0 0; max-width: 80ch; }
+.privacy a { text-decoration: underline; }
 footer a:hover { color: var(--accent); }
 
 @media (max-width: 1020px) {
@@ -393,6 +397,7 @@ _dmarc.mionegozio.com   text = <span class="hl">"v=spf1 -all"</span>      <span 
   <a href="https://errer441122.github.io/ai-inbound-lead-router/" data-i18n="nav_lead">Lead router</a>
   <a href="https://github.com/errer441122">GitHub</a>
   <a href="https://www.linkedin.com/in/riccardo-capanna-039a43415/">LinkedIn</a>
+  <details class="privacy"><summary>Privacy</summary><div data-i18n-html="privacy"><p>No cookies, no analytics, no ads: I receive no data about visitors. The page is hosted on GitHub Pages, so when you open it GitHub (GitHub, Inc.) receives your IP address and stores it for security, as <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection">GitHub explains</a>; some of the page's files load from raw.githubusercontent.com, also GitHub.</p><p>If you choose a language (with the EN/IT buttons or a link), the choice is saved only in your browser (localStorage, <code>portfolio_lang</code>); clearing this site's data deletes it.</p><p>Only when you press Check, your browser asks Google Public DNS (Google LLC) for the domain's records: Google receives your IP address and the domain, and keeps them for 24-48 hours, as its <a href="https://developers.google.com/speed/public-dns/privacy">privacy notice</a> explains.</p><p>Legal basis: legitimate interest in showing this portfolio and running the tools you use (GDPR Art. 6(1)(f)). Questions: <a href="https://www.linkedin.com/in/riccardo-capanna-039a43415/">LinkedIn</a>. You can also complain to your data protection authority (in Italy, the <a href="https://www.garanteprivacy.it/">Garante</a>). Updated 12 December 2026.</p></div></details>
 </div></footer>
 
 <script>
@@ -407,6 +412,7 @@ const RUN_DOMAINS = 23; // domains in the real n8n run of 21 Nov 2026
 
 const I18N = {
   en: {
+    privacy: `<p>No cookies, no analytics, no ads: I receive no data about visitors. The page is hosted on GitHub Pages, so when you open it GitHub (GitHub, Inc.) receives your IP address and stores it for security, as <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection">GitHub explains</a>; some of the page's files load from raw.githubusercontent.com, also GitHub.</p><p>If you choose a language (with the EN/IT buttons or a link), the choice is saved only in your browser (localStorage, <code>portfolio_lang</code>); clearing this site's data deletes it.</p><p>Only when you press Check, your browser asks Google Public DNS (Google LLC) for the domain's records: Google receives your IP address and the domain, and keeps them for 24-48 hours, as its <a href="https://developers.google.com/speed/public-dns/privacy">privacy notice</a> explains.</p><p>Legal basis: legitimate interest in showing this portfolio and running the tools you use (GDPR Art. 6(1)(f)). Questions: <a href="https://www.linkedin.com/in/riccardo-capanna-039a43415/">LinkedIn</a>. You can also complain to your data protection authority (in Italy, the <a href="https://www.garanteprivacy.it/">Garante</a>). Updated 12 December 2026.</p>`,
     page_title: "Sender Domain Health: live SPF, DKIM and DMARC check",
     nav_geo: "GEO audit", nav_lead: "Lead router", nav_repo: "GitHub repo",
     hero_h1: "Your email depends on three DNS records.",
@@ -478,6 +484,7 @@ const I18N = {
     close: "Close",
   },
   it: {
+    privacy: `<p>Niente cookie, statistiche o pubblicità: io non ricevo dati su chi visita. La pagina è ospitata su GitHub Pages, quindi quando la apri GitHub (GitHub, Inc.) riceve il tuo indirizzo IP e lo conserva per sicurezza, come <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection">spiega GitHub</a>; alcuni file della pagina arrivano da raw.githubusercontent.com, sempre GitHub.</p><p>Se scegli una lingua (con i pulsanti EN/IT o da un link), la scelta resta salvata solo nel tuo browser (localStorage, <code>portfolio_lang</code>); la cancelli eliminando i dati di questo sito.</p><p>Solo quando premi Controlla, il tuo browser chiede i record del dominio a Google Public DNS (Google LLC): Google riceve il tuo indirizzo IP e il dominio e li conserva per 24-48 ore, come spiega la sua <a href="https://developers.google.com/speed/public-dns/privacy">informativa</a>.</p><p>Base giuridica: legittimo interesse a mostrare questo portfolio e a far funzionare gli strumenti che usi (art. 6, par. 1, lett. f GDPR). Domande: <a href="https://www.linkedin.com/in/riccardo-capanna-039a43415/">LinkedIn</a>. Puoi anche presentare reclamo al <a href="https://www.garanteprivacy.it/">Garante per la protezione dei dati personali</a>. Aggiornata il 12 dicembre 2026.</p>`,
     page_title: "Sender Domain Health: controllo live di SPF, DKIM e DMARC",
     nav_geo: "Audit GEO", nav_lead: "Lead router", nav_repo: "Repo GitHub",
     hero_h1: "Le email dipendono da tre record DNS.",
