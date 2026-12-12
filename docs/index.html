@@ -418,8 +418,8 @@ const I18N = {
     f_sel: "DKIM selector (optional)",
     f_sel_help: "The s= value in the DKIM-Signature header of a real email, for example s1 or google.",
     f_try: "Try:",
-    st_PASS: "Pass", st_WARN: "Warnings", st_FAIL: "Fail", st_ERROR: "No answer", st_BUSY: "Checking",
-    sum_busy: "Reading public DNS...", sum_live: "checked live at", sum_stored: "stored result of 21 Nov 2026",
+    st_PASS: "Pass", st_WARN: "Warnings", st_FAIL: "Fail", st_ERROR: "No answer", st_BUSY: "Checking", st_IDLE: "Not checked",
+    sum_idle: "Press Check to read its records live on Google Public DNS.", sum_busy: "Reading public DNS...", sum_live: "checked live at", sum_stored: "stored result of 21 Nov 2026",
     sum_link: "Read the verdict", sum_fail: "Public DNS did not answer. Showing nothing rather than a guess: try again.",
     engine_err: "The workflow file did not load, so the live check is off.",
     blockers: ["blocker", "blockers"], warnings: ["warning", "warnings"], notes: ["note", "notes"],
@@ -489,8 +489,8 @@ const I18N = {
     f_sel: "Selettore DKIM (facoltativo)",
     f_sel_help: "Il valore s= nell'intestazione DKIM-Signature di un'email vera, per esempio s1 o google.",
     f_try: "Prova:",
-    st_PASS: "Superato", st_WARN: "Avvisi", st_FAIL: "Non superato", st_ERROR: "Nessuna risposta", st_BUSY: "Controllo",
-    sum_busy: "Leggo il DNS pubblico...", sum_live: "controllato dal vivo alle", sum_stored: "risultato salvato il 21 nov 2026",
+    st_PASS: "Superato", st_WARN: "Avvisi", st_FAIL: "Non superato", st_ERROR: "Nessuna risposta", st_BUSY: "Controllo", st_IDLE: "Da controllare",
+    sum_idle: "Premi Controlla per leggere i record dal vivo su Google Public DNS.", sum_busy: "Leggo il DNS pubblico...", sum_live: "controllato dal vivo alle", sum_stored: "risultato salvato il 21 nov 2026",
     sum_link: "Leggi l'esito", sum_fail: "Il DNS pubblico non ha risposto. Meglio nessun esito che uno inventato: riprova.",
     engine_err: "Il file del workflow non si è caricato, quindi il controllo dal vivo è spento.",
     blockers: ["errore bloccante", "errori bloccanti"], warnings: ["avviso", "avvisi"], notes: ["nota", "note"],
@@ -650,6 +650,15 @@ function busy(domain, message, pulsing) {
   el.innerHTML = `<b>${esc(tr(pulsing ? "st_BUSY" : "st_ERROR"))}</b><span class="dom">${esc(domain)}</span><span class="meta">${esc(message)}</span>`;
 }
 
+// A ?d= domain with no stored result: nothing goes to Google Public DNS until the visitor presses Check.
+let waitingFor = null;
+function waiting(domain) {
+  waitingFor = domain;
+  const el = $("#stamp");
+  el.className = "stamp";
+  el.innerHTML = `<b>${esc(tr("st_IDLE"))}</b><span class="dom">${esc(domain)}</span><span class="meta">${esc(tr("sum_idle"))}</span>`;
+}
+
 function show(verdict, meta) {
   current = { verdict, meta, time: new Date() };
   renderStamp();
@@ -663,7 +672,7 @@ const localize = (f, v) => (LANG === "it" && FIND_IT[f.code] ? { ...f, ...FIND_I
 const level = (v, l) => v.findings.filter((f) => f.level === l);
 
 function renderStamp() {
-  if (!current) return;
+  if (!current) { if (waitingFor && !runId) waiting(waitingFor); return; }
   const { verdict: v, meta, time } = current;
   const hhmm = time.toLocaleTimeString(LANG === "it" ? "it-IT" : "en-GB", { hour: "2-digit", minute: "2-digit" });
   const counts = v.status === "ERROR" ? "" : `${plural("blockers", level(v, "blocker").length)}, ${plural("warnings", level(v, "warning").length)}. `;
@@ -842,16 +851,16 @@ document.querySelectorAll(".lang-switch button").forEach((b) => b.addEventListen
 document.querySelectorAll("[data-gh]").forEach((a) => { a.href = GH + (a.dataset.gh ? "/" + a.dataset.gh : ""); });
 $("#dl").href = BASE + WF_FILE;
 
-// ---- load: stored real results first, then the engine, then a live check ----
+// ---- load: the stored real result and the engine; the live check runs only when the visitor asks ----
 const startDomain = cleanDomain(new URLSearchParams(location.search).get("d") || "") || DEFAULT_DOMAIN;
 $("#dom").value = startDomain;
-busy(startDomain, tr("sum_busy"), true);
 $("#v-dom").textContent = startDomain;
 
-const storedReady = fetch(BASE + "data/own-domains-2026-11-21.json")
+fetch(BASE + "data/own-domains-2026-11-21.json")
   .then((r) => (r.ok ? r.json() : []))
-  .then((list) => { for (const v of list) STORED.set(v.domain, v); if (STORED.has(startDomain) && !current) show(STORED.get(startDomain), "stored"); })
-  .catch(() => {});
+  .then((list) => { for (const v of list) STORED.set(v.domain, v); })
+  .catch(() => {})
+  .then(() => { if (current || runId) return; if (STORED.has(startDomain)) show(STORED.get(startDomain), "stored"); else waiting(startDomain); });
 
 fetch(BASE + WF_FILE)
   .then((r) => (r.ok ? r.text() : Promise.reject(new Error("HTTP " + r.status))))
@@ -862,9 +871,7 @@ fetch(BASE + WF_FILE)
     rulesFn = new AsyncFunction("$json", code("Rules:"));
     drawGraph();
   })
-  .catch(() => { WF_FAILED = true; drawGraph(); })
-  .then(() => storedReady)
-  .then(() => runCheck(startDomain, startDomain === "send.negozio-online.org" ? ["s1", "s2"] : []));
+  .catch(() => { WF_FAILED = true; drawGraph(); });
 
 fetch(BASE + "data/italian-b2b-sample-2026-11-21.csv")
   .then((r) => (r.ok ? r.text() : Promise.reject(new Error("HTTP " + r.status))))
