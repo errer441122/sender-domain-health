@@ -294,15 +294,15 @@ footer a:hover { color: var(--accent); }
       <form class="checker" id="checker" novalidate>
         <label for="dom" data-i18n="f_label">Domain or email address</label>
         <div class="field">
-          <input id="dom" name="domain" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="company.com" aria-describedby="dom-help dom-err">
+          <input id="dom" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="company.com" aria-describedby="dom-help dom-err">
           <button class="btn" type="submit" id="go" data-i18n="f_btn">Check</button>
         </div>
         <p class="err" id="dom-err" role="alert" hidden></p>
-        <p class="help" id="dom-help" data-i18n="f_help">Looked up from your browser on Google Public DNS. Nothing is stored.</p>
+        <p class="help" id="dom-help" data-i18n="f_help">The check goes from your browser to Google Public DNS, which keeps your IP address and the domain for 24-48 hours. Nothing reaches me.</p>
         <details class="adv">
           <summary data-i18n="f_sel">DKIM selector (optional)</summary>
           <div class="inner">
-            <input id="sel" name="selector" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="s1, s2" aria-label="DKIM selector" aria-describedby="sel-help">
+            <input id="sel" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="s1, s2" aria-label="DKIM selector" aria-describedby="sel-help">
             <p class="help" id="sel-help" data-i18n="f_sel_help">The s= value in the DKIM-Signature header of a real email, for example s1 or google.</p>
           </div>
         </details>
@@ -397,7 +397,7 @@ _dmarc.mionegozio.com   text = <span class="hl">"v=spf1 -all"</span>      <span 
   <a href="https://errer441122.github.io/ai-inbound-lead-router/" data-i18n="nav_lead">Lead router</a>
   <a href="https://github.com/errer441122">GitHub</a>
   <a href="https://www.linkedin.com/in/riccardo-capanna-039a43415/">LinkedIn</a>
-  <details class="privacy"><summary>Privacy</summary><div data-i18n-html="privacy"><p>No cookies, no analytics, no ads: I receive no data about visitors. The page is hosted on GitHub Pages, so when you open it GitHub (GitHub, Inc.) receives your IP address and stores it for security, as <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection">GitHub explains</a>; some of the page's files load from raw.githubusercontent.com, also GitHub.</p><p>If you choose a language (with the EN/IT buttons or a link), the choice is saved only in your browser (localStorage, <code>portfolio_lang</code>); clearing this site's data deletes it.</p><p>Only when you press Check, your browser asks Google Public DNS (Google LLC) for the domain's records: Google receives your IP address and the domain, and keeps them for 24-48 hours, as its <a href="https://developers.google.com/speed/public-dns/privacy">privacy notice</a> explains.</p><p>Legal basis: legitimate interest in showing this portfolio and running the tools you use (GDPR Art. 6(1)(f)). Questions: <a href="https://www.linkedin.com/in/riccardo-capanna-039a43415/">LinkedIn</a>. You can also complain to your data protection authority (in Italy, the <a href="https://www.garanteprivacy.it/">Garante</a>). Updated 12 December 2026.</p></div></details>
+  <details class="privacy"><summary>Privacy</summary><div data-i18n-html="privacy"><p>No cookies, no analytics, no ads: I receive no data about visitors. The page is hosted on GitHub Pages, so when you open it GitHub (GitHub, Inc.) receives your IP address and stores it for security, as <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection">GitHub explains</a>; some of the page's files load from raw.githubusercontent.com, also GitHub.</p><p>If you choose a language (with the EN/IT buttons or a link), the choice is saved only in your browser (localStorage, <code>portfolio_lang</code>); clearing this site's data deletes it.</p><p>Only when you start a check yourself (with Check or one of the example buttons), your browser asks Google Public DNS (Google LLC) for the domain's records: Google receives your IP address and the domain, and keeps them for 24-48 hours, as its <a href="https://developers.google.com/speed/public-dns/privacy">privacy notice</a> explains.</p><p>Legal basis: legitimate interest in showing this portfolio and running the tools you use (GDPR Art. 6(1)(f)). Questions: <a href="https://www.linkedin.com/in/riccardo-capanna-039a43415/">LinkedIn</a>. You can also complain to your data protection authority (in Italy, the <a href="https://www.garanteprivacy.it/">Garante</a>). Updated 12 December 2026.</p></div></details>
 </div></footer>
 
 <script>
@@ -412,14 +412,14 @@ const RUN_DOMAINS = 23; // domains in the real n8n run of 21 Nov 2026
 
 const I18N = {
   en: {
-    privacy: `<p>No cookies, no analytics, no ads: I receive no data about visitors. The page is hosted on GitHub Pages, so when you open it GitHub (GitHub, Inc.) receives your IP address and stores it for security, as <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection">GitHub explains</a>; some of the page's files load from raw.githubusercontent.com, also GitHub.</p><p>If you choose a language (with the EN/IT buttons or a link), the choice is saved only in your browser (localStorage, <code>portfolio_lang</code>); clearing this site's data deletes it.</p><p>Only when you press Check, your browser asks Google Public DNS (Google LLC) for the domain's records: Google receives your IP address and the domain, and keeps them for 24-48 hours, as its <a href="https://developers.google.com/speed/public-dns/privacy">privacy notice</a> explains.</p><p>Legal basis: legitimate interest in showing this portfolio and running the tools you use (GDPR Art. 6(1)(f)). Questions: <a href="https://www.linkedin.com/in/riccardo-capanna-039a43415/">LinkedIn</a>. You can also complain to your data protection authority (in Italy, the <a href="https://www.garanteprivacy.it/">Garante</a>). Updated 12 December 2026.</p>`,
+    privacy: `<p>No cookies, no analytics, no ads: I receive no data about visitors. The page is hosted on GitHub Pages, so when you open it GitHub (GitHub, Inc.) receives your IP address and stores it for security, as <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection">GitHub explains</a>; some of the page's files load from raw.githubusercontent.com, also GitHub.</p><p>If you choose a language (with the EN/IT buttons or a link), the choice is saved only in your browser (localStorage, <code>portfolio_lang</code>); clearing this site's data deletes it.</p><p>Only when you start a check yourself (with Check or one of the example buttons), your browser asks Google Public DNS (Google LLC) for the domain's records: Google receives your IP address and the domain, and keeps them for 24-48 hours, as its <a href="https://developers.google.com/speed/public-dns/privacy">privacy notice</a> explains.</p><p>Legal basis: legitimate interest in showing this portfolio and running the tools you use (GDPR Art. 6(1)(f)). Questions: <a href="https://www.linkedin.com/in/riccardo-capanna-039a43415/">LinkedIn</a>. You can also complain to your data protection authority (in Italy, the <a href="https://www.garanteprivacy.it/">Garante</a>). Updated 12 December 2026.</p>`,
     page_title: "Sender Domain Health: live SPF, DKIM and DMARC check",
     nav_geo: "GEO audit", nav_lead: "Lead router", nav_repo: "GitHub repo",
     hero_h1: "Your email depends on three DNS records.",
     hero_lede: "An n8n workflow reads SPF, DKIM and DMARC from public DNS, grades them with fixed rules and alerts on change.",
     cta_dl: "Download the workflow", cta_sample: "See 20 real companies",
     f_label: "Domain or email address", f_btn: "Check",
-    f_help: "Looked up from your browser on Google Public DNS. Nothing is stored.",
+    f_help: "The check goes from your browser to Google Public DNS, which keeps your IP address and the domain for 24-48 hours. Nothing reaches me.",
     f_err: "That does not look like a domain. Try company.com.",
     f_sel: "DKIM selector (optional)",
     f_sel_help: "The s= value in the DKIM-Signature header of a real email, for example s1 or google.",
@@ -484,14 +484,14 @@ const I18N = {
     close: "Close",
   },
   it: {
-    privacy: `<p>Niente cookie, statistiche o pubblicità: io non ricevo dati su chi visita. La pagina è ospitata su GitHub Pages, quindi quando la apri GitHub (GitHub, Inc.) riceve il tuo indirizzo IP e lo conserva per sicurezza, come <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection">spiega GitHub</a>; alcuni file della pagina arrivano da raw.githubusercontent.com, sempre GitHub.</p><p>Se scegli una lingua (con i pulsanti EN/IT o da un link), la scelta resta salvata solo nel tuo browser (localStorage, <code>portfolio_lang</code>); la cancelli eliminando i dati di questo sito.</p><p>Solo quando premi Controlla, il tuo browser chiede i record del dominio a Google Public DNS (Google LLC): Google riceve il tuo indirizzo IP e il dominio e li conserva per 24-48 ore, come spiega la sua <a href="https://developers.google.com/speed/public-dns/privacy">informativa</a>.</p><p>Base giuridica: legittimo interesse a mostrare questo portfolio e a far funzionare gli strumenti che usi (art. 6, par. 1, lett. f GDPR). Domande: <a href="https://www.linkedin.com/in/riccardo-capanna-039a43415/">LinkedIn</a>. Puoi anche presentare reclamo al <a href="https://www.garanteprivacy.it/">Garante per la protezione dei dati personali</a>. Aggiornata il 12 dicembre 2026.</p>`,
+    privacy: `<p>Niente cookie, statistiche o pubblicità: io non ricevo dati su chi visita. La pagina è ospitata su GitHub Pages, quindi quando la apri GitHub (GitHub, Inc.) riceve il tuo indirizzo IP e lo conserva per sicurezza, come <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection">spiega GitHub</a>; alcuni file della pagina arrivano da raw.githubusercontent.com, sempre GitHub.</p><p>Se scegli una lingua (con i pulsanti EN/IT o da un link), la scelta resta salvata solo nel tuo browser (localStorage, <code>portfolio_lang</code>); la cancelli eliminando i dati di questo sito.</p><p>Solo quando avvii tu un controllo (con Controlla o con uno dei pulsanti di esempio), il tuo browser chiede i record del dominio a Google Public DNS (Google LLC): Google riceve il tuo indirizzo IP e il dominio e li conserva per 24-48 ore, come spiega la sua <a href="https://developers.google.com/speed/public-dns/privacy">informativa</a>.</p><p>Base giuridica: legittimo interesse a mostrare questo portfolio e a far funzionare gli strumenti che usi (art. 6, par. 1, lett. f GDPR). Domande: <a href="https://www.linkedin.com/in/riccardo-capanna-039a43415/">LinkedIn</a>. Puoi anche presentare reclamo al <a href="https://www.garanteprivacy.it/">Garante per la protezione dei dati personali</a>. Aggiornata il 12 dicembre 2026.</p>`,
     page_title: "Sender Domain Health: controllo live di SPF, DKIM e DMARC",
     nav_geo: "Audit GEO", nav_lead: "Lead router", nav_repo: "Repo GitHub",
     hero_h1: "Le email dipendono da tre record DNS.",
     hero_lede: "Un workflow n8n legge SPF, DKIM e DMARC dal DNS pubblico, li valuta con regole fisse e avvisa quando cambiano.",
     cta_dl: "Scarica il workflow", cta_sample: "Guarda 20 aziende reali",
     f_label: "Dominio o indirizzo email", f_btn: "Controlla",
-    f_help: "La ricerca parte dal tuo browser verso Google Public DNS. Non viene salvato nulla.",
+    f_help: "Il controllo parte dal tuo browser verso Google Public DNS, che conserva per 24-48 ore il tuo indirizzo IP e il dominio. A me non arriva nulla.",
     f_err: "Non sembra un dominio. Prova con azienda.it.",
     f_sel: "Selettore DKIM (facoltativo)",
     f_sel_help: "Il valore s= nell'intestazione DKIM-Signature di un'email vera, per esempio s1 o google.",
